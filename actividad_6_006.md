@@ -1,4 +1,3 @@
-
 # 🍒 Actividad 6.6 – `git cherry-pick`: seleccionar commits concretos
 
 > En las actividades anteriores has trabajado con ramas, merge y rebase.
@@ -302,5 +301,34 @@ Tu repositorio de la Actividad 6.6 debe incluir:
 - 3 pts – Calidad de la reflexión en `reflexion-6-6.md` (comprensión de cuándo y por qué usar cherry‑pick y sus riesgos).
 
 **Puntuación máxima: 10 puntos.**
+
+---
+
+## 🤖 Evaluación automática y redacción de informe
+
+Esta actividad incluye una evaluación automática similar a la de la actividad anterior, adaptada a `cherry-pick` y resolución de conflictos:
+
+- Workflow: `.github/workflows/evaluacion.yml`
+- Script de evaluación: `tools/evaluar_repo.py`
+- Script de redacción IA: `tools/ai_redactor.py`
+
+### ¿Qué genera?
+
+Al ejecutarse en GitHub Actions, se generan los siguientes archivos en `reportes/`:
+
+- `informe.md` (resumen técnico de evaluación)
+- `informe.json` (métricas en formato estructurado)
+- `metricas.csv` (puntuaciones por criterio)
+- `arbol.txt` (resumen del árbol del repositorio)
+
+Si hay credenciales de IA configuradas en Secrets/Variables, también se generan:
+
+- `retro.md` (retroalimentación redactada por IA)
+- `retro.docx` (versión formal en Word)
+
+### Parámetros del workflow (`workflow_dispatch`)
+
+- `min_commits` (por defecto: `6`)
+- `required_files` (por defecto: `app.txt,cp1-historial-develop.txt,cp2-cherry-pick-simple.txt,cp3-multiples-commits.txt,cp4-conflicto-cherry-pick.txt,reflexion-6-6.md`)
 
 ---
